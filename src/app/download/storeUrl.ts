@@ -58,14 +58,14 @@ export function playStoreUrl(tracking: DownloadTracking | null): string {
     return `${PLAY_STORE_URL}&referrer=${encodeURIComponent(referrer.toString())}`;
 }
 
-/** Apple allows campaign names of up to 40 characters. */
+/** App Store Connect's link generator allows campaign names of up to 30 characters. */
 export function appStoreCampaign(tracking: DownloadTracking | null): string {
     const s = storeSource(tracking);
     return [s.source, s.medium, s.campaign]
         .filter(Boolean)
         .join("-")
         .toLowerCase()
-        .slice(0, 40);
+        .slice(0, 30);
 }
 
 export function appStoreUrl(tracking: DownloadTracking | null): string {
