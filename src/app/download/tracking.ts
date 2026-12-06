@@ -24,10 +24,14 @@ export function parseDownloadTracking(
 
     // Our own store buttons send from/page/spot (see storeLink); stored as utm source/medium/content.
     const own = first(searchParams.from) === "website";
+    // Links shared from the app send ?s=<what was shared> (story, verse, chat, meditation, app),
+    // kept short so the link reads cleanly in a WhatsApp message. Veda files medium "invite"
+    // under Our own channels > Devotee invites, with the campaign as the detail.
+    const shared = first(searchParams.s);
     const utm = {
-        source: first(searchParams.utm_source) ?? (own ? "website" : null),
-        medium: first(searchParams.utm_medium) ?? (own ? first(searchParams.page) : null),
-        campaign: first(searchParams.utm_campaign),
+        source: first(searchParams.utm_source) ?? (own ? "website" : shared ? "app_share" : null),
+        medium: first(searchParams.utm_medium) ?? (own ? first(searchParams.page) : shared ? "invite" : null),
+        campaign: first(searchParams.utm_campaign) ?? (shared && !own ? shared : null),
         content: first(searchParams.utm_content) ?? (own ? first(searchParams.spot) : null),
         term: first(searchParams.utm_term),
     };

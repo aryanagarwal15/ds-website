@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbLd, faqLd, mobileAppLd, pageMetadata } from "@/lib/seo";
-import { APP_STORE_URL, PLAY_STORE_URL } from "@/lib/site";
 import DownloadContent from "./DownloadContent";
 import DownloadRedirect from "./DownloadRedirect";
 import DownloadVisitTracker from "./DownloadVisitTracker";
 import { downloadFaqs } from "./faqs";
+import { appStoreUrl, playStoreUrl } from "./storeUrl";
 import { parseDownloadTracking } from "./tracking";
 
 export const metadata: Metadata = pageMetadata("download", "en");
@@ -51,16 +51,20 @@ export default async function DownloadPage({ searchParams }: PageProps) {
   const isCrawler = CRAWLER_UA.test(userAgent);
   const showPage = isCrawler || fromSearch(referrer);
 
+  // Store links carry the visit's source (see storeUrl.ts), so installs from
+  // shares, the website and social stop landing in "no referrer".
+  const toAppStore = appStoreUrl(tracking);
+  const toPlay = playStoreUrl(tracking);
   const redirectUrl = showPage
     ? null
     : isIOS
-      ? APP_STORE_URL
+      ? toAppStore
       : isAndroid
-        ? PLAY_STORE_URL
+        ? toPlay
         : storeParam === "ios"
-          ? APP_STORE_URL
+          ? toAppStore
           : storeParam === "android"
-            ? PLAY_STORE_URL
+            ? toPlay
             : null;
 
   if (redirectUrl) {

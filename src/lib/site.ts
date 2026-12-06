@@ -18,6 +18,12 @@ export const IOS_APP_ID = "6752269118";
 export const ANDROID_PACKAGE = "in.divinesarathi";
 export const APP_STORE_URL = `https://apps.apple.com/in/app/divinesarathi/id${IOS_APP_ID}`;
 export const PLAY_STORE_URL = `https://play.google.com/store/apps/details?id=${ANDROID_PACKAGE}`;
+/**
+ * App Store Connect's provider token (the `pt` in its campaign links, from
+ * Analytics > Acquisition > Campaigns). With it, /download tags App Store
+ * links with a campaign; null keeps them plain.
+ */
+export const APP_STORE_PROVIDER_TOKEN: string | null = null;
 
 export const SOCIAL = {
   instagram: "https://www.instagram.com/divinesarathi",
