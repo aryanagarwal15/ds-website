@@ -48,6 +48,33 @@ async function getLocationInfo() {
     }
 }
 
+const UNKNOWN_LOCATION = { ip: "Unknown", country: "Unknown", city: "Unknown", region: "Unknown" };
+
+/** Waits for a promise, but never longer than `ms`; on timeout or error gives `fallback`. */
+function within<T>(promise: Promise<T>, ms: number, fallback: T): Promise<T> {
+    return new Promise((resolve) => {
+        const timer = setTimeout(() => resolve(fallback), ms);
+        promise.then(
+            (value) => { clearTimeout(timer); resolve(value); },
+            () => { clearTimeout(timer); resolve(fallback); },
+        );
+    });
+}
+
+/**
+ * Records the click. `keepalive` lets the request finish after the page has
+ * moved on to the store; a browser that refuses keepalive here gets a plain
+ * request instead. Either way the redirect waits at most a short moment.
+ */
+async function sendAnalytics(body: string) {
+    const url = "https://api.divinesarathi.in/generic/download-analytics";
+    const post = (keepalive: boolean) =>
+        fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body, keepalive });
+    // A keepalive request still in flight after 800 ms counts as sent: it outlives the page.
+    const sent = await within(post(true).then(() => true, () => false), 800, true);
+    if (!sent) await within(post(false).then(() => true, () => false), 800, false);
+}
+
 async function getBatteryInfo() {
     try {
         const nav = navigator as any;
@@ -74,8 +101,12 @@ export default function DownloadRedirect({
         async function collectAndRedirect() {
             const ua = navigator.userAgent;
             const device = getDeviceName(ua);
-            const location = await getLocationInfo();
-            const battery = await getBatteryInfo();
+            // Both lookups run together and are capped, so a slow network never
+            // keeps the visitor from their store for long.
+            const [location, battery] = await Promise.all([
+                within(getLocationInfo(), 500, UNKNOWN_LOCATION),
+                within(getBatteryInfo(), 300, null),
+            ]);
             const conn = (navigator as any).connection;
 
             const deviceInfo = {
@@ -130,16 +161,7 @@ export default function DownloadRedirect({
                 ...(tracking ? { tracking } : {}),
             };
             
-            // Send analytics if API is configured
-            try {
-                await fetch("https://api.divinesarathi.in/generic/download-analytics", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify(deviceInfo),
-                });
-            } catch (e) {
-                console.error("Analytics failed:", e);
-            }
+            await sendAnalytics(JSON.stringify(deviceInfo));
 
             // Always redirect
             window.location.href = redirectUrl;

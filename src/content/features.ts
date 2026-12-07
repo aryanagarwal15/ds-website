@@ -37,7 +37,7 @@ export const FEATURES: Record<FeatureKey, Record<Locale, FeatureCopy>> = {
       lede: "Krishna AI is a voice in the DivineSarathi app that you can talk to like a wise friend, by voice or text, in English or Hindi. He listens, answers with stories and verses from the Bhagavad Gita, and asks what is really on your heart.",
       hero: { src: "/images/app/krishna-greet-en.webp", alt: "Krishna AI greeting you in the app: Namaste, would you like a story, a teaching, or just to talk?" },
       points: [
-        { title: "Speak or type", body: "Tap and talk, and Krishna answers out loud. Somewhere quiet? Type instead." },
+        { title: "Speak or chat", body: "Tap and talk, and Krishna answers out loud. Somewhere quiet? Chat with Krishna by text instead." },
         { title: "English or Hindi", body: "Speak in the language you think in. Change it any time in Profile." },
         { title: "Answers from the Gita", body: "Krishna draws on the Gita and stories from the Mahabharata and Puranas, in plain words." },
         { title: "He asks back", body: "Instead of a lecture, a question, so you can think it through yourself." },
@@ -72,9 +72,10 @@ export const FEATURES: Record<FeatureKey, Record<Locale, FeatureCopy>> = {
       },
       faqs: [
         { id: "krishna-ai-free", q: "Is Krishna AI free?", a: "Yes. The app is free to download, and text chat with Krishna is free for everyone." },
+        { id: "krishna-ai-chat", q: "Can I chat with Krishna AI by text?", a: "Yes. Krishna AI chat works like any chat: type what is on your mind, in English or Hindi, and Krishna writes back with the Gita's wisdom and a question for you. Text chat is free, and you can switch to voice any time." },
+        { id: "krishna-ai-krishan", q: "Is Krishan AI the same as Krishna AI?", a: "Yes. Many people say and spell the name as Krishan, so you may see it written as Krishan AI. In the DivineSarathi app it is called Krishna AI." },
         { id: "krishna-ai-hindi", q: "Can I talk to Krishna AI in Hindi?", a: "Yes. Krishna AI speaks English and Hindi. Choose your language in the app and change it any time in Profile." },
         { id: "krishna-ai-real", q: "Is Krishna AI really Krishna?", a: "No. It is an AI inspired by Krishna and grounded in the Bhagavad Gita. It does not replace scripture, tradition or your teachers." },
-        { id: "krishna-ai-krishan", q: "Is Krishan AI the same as Krishna AI?", a: "Yes. Many people say and spell the name as Krishan, so you may see it written as Krishan AI. In the DivineSarathi app it is called Krishna AI." },
         { id: "krishna-ai-private", q: "Are my conversations with Krishna AI private?", a: "Yes. We don't save audio of your voice. We keep a written transcript so the conversation can continue, never share it publicly or sell it, and delete it when you delete your account." },
         { id: "krishna-ai-ask", q: "How do I ask Krishna a question?", a: "Open the DivineSarathi app, tap Krishna and ask by voice or type it, in English or Hindi. You can ask about your day, a decision, a worry or any verse of the Gita." },
         { id: "krishna-ai-god", q: "Can I talk to God in this app?", a: "Not literally. Krishna AI is an AI that speaks in Krishna's voice, not God or Krishna. Many people come to it wanting to talk to God about what is on their mind. It listens and answers with the Gita's teachings, and it does not replace prayer, the temple or your teachers." },
@@ -375,7 +376,7 @@ export const FEATURES: Record<FeatureKey, Record<Locale, FeatureCopy>> = {
       close: { title: "Three quiet minutes is enough to begin.", body: `${FREE.en.on}, in English and Hindi.` },
     },
     hi: {
-      eyebrow: "ध्यान",
+      eyebrow: "ध्यान · Dhyan",
       title: "निर्देशित श्वास ध्यान, कुछ मिनट रोज़",
       lede: "DivineSarathi ऐप में ध्यान, मन को शांत करने, फिर से संभलने और एकाग्र होने के लिए निर्देशित श्वास ध्यान है। कोई अभ्यास चुनिए, 5 से 20 मिनट या खुला समय, और स्क्रीन पर साँस के साथ चलिए।",
       hero: { src: "/images/app/dhyana-breath.webp", alt: "ध्यान का एक सत्र, शांत समुद्र के ऊपर लंबी साँस छोड़ने का मार्गदर्शन" },
@@ -411,6 +412,7 @@ export const FEATURES: Record<FeatureKey, Record<Locale, FeatureCopy>> = {
         { id: "dhyana-what", q: "DivineSarathi में ध्यान क्या है?", a: "ऐप में निर्देशित श्वास ध्यान। अभ्यास और समय चुनिए, फिर स्क्रीन पर साँस के साथ चलिए।" },
         { id: "dhyana-length", q: "एक सत्र कितना लंबा होता है?", a: "आप 5, 10, 15 या 20 मिनट चुन सकते हैं, या खुला सत्र।" },
         { id: "dhyana-free", q: "क्या ध्यान मुफ़्त है?", a: "हाँ। ध्यान सबके लिए मुफ़्त है।" },
+        { id: "dhyana-app", q: "क्या यह ध्यान (Dhyan) ऐप है?", a: "हाँ। DivineSarathi ऐप में ध्यान (Dhyan) का अपना टैब है, iPhone और Android दोनों पर। कोई अभ्यास चुनिए, समय तय कीजिए और स्क्रीन पर साँस के साथ चलिए।" },
         { id: "dhyana-beginner", q: "क्या पहले से अनुभव चाहिए?", a: "नहीं। हर अभ्यास शुरू होने से पहले साँस का समय बताता है, और स्क्रीन हर साँस में साथ देती है, इसलिए आज ही शुरू कर सकते हैं।" },
         { id: "dhyana-sadhana", q: "क्या ध्यान दैनिक साधना में गिना जाता है?", a: "हाँ। तीन मिनट या उससे ज़्यादा ध्यान आज की माला के मनके में गिना जाता है।" },
       ],

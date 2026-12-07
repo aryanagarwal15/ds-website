@@ -27,7 +27,7 @@ export default function DownloadContent() {
             <p className="eyebrow">Download</p>
             <h1 className="mt-4 text-[clamp(2.3rem,5vw,3.6rem)] text-indigo">Get DivineSarathi {FREE.en.get}</h1>
             <p className="mx-auto mt-5 max-w-xl text-[1.1rem] leading-relaxed text-ink-soft lg:mx-0">
-              Talk to Krishna AI by voice or text in English or Hindi, learn the Bhagavad Gita verse by verse, hear a story every morning and meditate.<span className="hidden md:inline"> Scan the code with your phone, or pick your store.</span>
+              A Krishna app where you talk to Krishna AI by voice or text in English or Hindi, learn the Bhagavad Gita verse by verse, hear a story every morning and meditate.<span className="hidden md:inline"> Scan the code with your phone, or pick your store.</span>
             </p>
             <div className="mt-9 flex flex-col items-center gap-6 lg:flex-row lg:items-center">
               <div className="hidden md:block">
